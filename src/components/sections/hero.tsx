@@ -1,0 +1,60 @@
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Button } from "@/components/ui/button";
+import { ArrowDown, PlayCircle } from "lucide-react";
+import Link from "next/link";
+
+const heroVideoData = PlaceHolderImages.find(img => img.id === 'hero-video');
+
+const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+};
+
+export function Hero() {
+  return (
+    <section id="home" className="relative h-screen w-full overflow-hidden p-0">
+      <div className="absolute inset-0 z-0 ken-burns">
+        {heroVideoData && (
+          <video
+            className="h-full w-full object-cover"
+            src={heroVideoData.imageUrl}
+            autoPlay
+            loop
+            muted
+            playsInline
+            data-ai-hint={heroVideoData.imageHint}
+          />
+        )}
+        <div className="absolute inset-0 bg-primary/70"></div>
+      </div>
+      <div className="container relative z-10 flex h-full flex-col items-center justify-center text-center text-primary-foreground">
+        <h1 className="font-headline text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+          Drive. Innovate. Excel.
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg text-primary-foreground/80 md:text-xl">
+          We craft world-class digital experiences and AI-powered solutions that
+          propel your business into the future.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+            <Link href="#contact">Get Started</Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground/10">
+            <Link href="#portfolio">
+              <PlayCircle className="mr-2 h-5 w-5" />
+              Our Work
+            </Link>
+          </Button>
+        </div>
+      </div>
+      <Link
+        href="#services"
+        onClick={(e) => handleScrollTo(e, '#services')}
+        className="absolute bottom-10 left-1/2 z-20 -translate-x-1/2 cursor-pointer"
+        aria-label="Scroll to next section"
+      >
+        <ArrowDown className="h-8 w-8 text-primary-foreground scroll-down-arrow" />
+      </Link>
+    </section>
+  );
+}
