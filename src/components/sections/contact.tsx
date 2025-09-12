@@ -69,23 +69,23 @@ export function Contact() {
                   <div className="space-y-2">
                     <Label htmlFor="name">Name</Label>
                     <Input id="name" name="name" placeholder="Your Name" />
-                    {state.errors?.name && <p className="text-sm font-medium text-destructive">{state.errors.name[0]}</p>}
+                    <p className="text-sm font-medium text-destructive">{state.errors?.name && state.errors.name[0]}</p>
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="email">Email</Label>
                     <Input id="email" name="email" type="email" placeholder="your@email.com" />
-                     {state.errors?.email && <p className="text-sm font-medium text-destructive">{state.errors.email[0]}</p>}
+                     <p className="text-sm font-medium text-destructive">{state.errors?.email && state.errors.email[0]}</p>
                   </div>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="subject">Subject</Label>
                   <Input id="subject" name="subject" placeholder="Project Idea" />
-                  {state.errors?.subject && <p className="text-sm font-medium text-destructive">{state.errors.subject[0]}</p>}
+                  <p className="text-sm font-medium text-destructive">{state.errors?.subject && state.errors.subject[0]}</p>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="message">Message</Label>
                   <Textarea id="message" name="message" placeholder="Tell us about your project..." rows={5} />
-                  {state.errors?.message && <p className="text-sm font-medium text-destructive">{state.errors.message[0]}</p>}
+                  <p className="text-sm font-medium text-destructive">{state.errors?.message && state.errors.message[0]}</p>
                 </div>
                 <SubmitButton />
               </form>
