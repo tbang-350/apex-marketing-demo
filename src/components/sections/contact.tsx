@@ -69,23 +69,31 @@ export function Contact() {
                   <div className="space-y-2">
                     <Label htmlFor="name">Name</Label>
                     <Input id="name" name="name" placeholder="Your Name" />
-                    <p className="text-sm font-medium text-destructive">{state.errors?.name && state.errors.name[0]}</p>
+                    <div className="h-4 text-sm font-medium text-destructive">
+                      {state.errors?.name && state.errors.name[0]}
+                    </div>
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="email">Email</Label>
                     <Input id="email" name="email" type="email" placeholder="your@email.com" />
-                     <p className="text-sm font-medium text-destructive">{state.errors?.email && state.errors.email[0]}</p>
+                     <div className="h-4 text-sm font-medium text-destructive">
+                      {state.errors?.email && state.errors.email[0]}
+                     </div>
                   </div>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="subject">Subject</Label>
                   <Input id="subject" name="subject" placeholder="Project Idea" />
-                  <p className="text-sm font-medium text-destructive">{state.errors?.subject && state.errors.subject[0]}</p>
+                  <div className="h-4 text-sm font-medium text-destructive">
+                    {state.errors?.subject && state.errors.subject[0]}
+                  </div>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="message">Message</Label>
                   <Textarea id="message" name="message" placeholder="Tell us about your project..." rows={5} />
-                  <p className="text-sm font-medium text-destructive">{state.errors?.message && state.errors.message[0]}</p>
+                  <div className="h-4 text-sm font-medium text-destructive">
+                    {state.errors?.message && state.errors.message[0]}
+                  </div>
                 </div>
                 <SubmitButton />
               </form>
