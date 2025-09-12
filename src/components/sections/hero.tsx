@@ -1,3 +1,5 @@
+"use client";
+
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Button } from "@/components/ui/button";
 import { ArrowDown, PlayCircle } from "lucide-react";
@@ -5,12 +7,15 @@ import Link from "next/link";
 
 const heroVideoData = PlaceHolderImages.find(img => img.id === 'hero-video');
 
-const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-};
-
 export function Hero() {
+  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const targetElement = document.querySelector(href);
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <section id="home" className="relative h-screen w-full overflow-hidden p-0">
       <div className="absolute inset-0 z-0 ken-burns">
@@ -37,10 +42,10 @@ export function Hero() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-            <Link href="#contact">Get Started</Link>
+            <Link href="#contact" onClick={(e) => handleScrollTo(e, '#contact')}>Get Started</Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground/10">
-            <Link href="#portfolio">
+            <Link href="#portfolio" onClick={(e) => handleScrollTo(e, '#portfolio')}>
               <PlayCircle className="mr-2 h-5 w-5" />
               Our Work
             </Link>
