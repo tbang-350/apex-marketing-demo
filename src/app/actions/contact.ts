@@ -15,7 +15,7 @@ type State = {
     email?: string[];
     subject?: string[];
     message?: string[];
-  };
+  } | null;
   message?: string | null;
   success: boolean;
 };
@@ -42,11 +42,13 @@ export async function submitContactForm(prevState: State, formData: FormData): P
     console.log('New contact form submission:', validatedFields.data);
 
     return {
+      errors: null,
       message: "Thank you for your message! We'll get back to you soon.",
       success: true,
     };
   } catch (error) {
     return {
+      errors: null,
       message: 'An unexpected error occurred. Please try again later.',
       success: false,
     };
