@@ -12,7 +12,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { useToast } from "@/hooks/use-toast";
 import { CheckCircle, Loader2, Send } from "lucide-react";
 import { AnimatedOnScroll } from "../animated-on-scroll";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Label } from "@/components/ui/label";
 
 const contactSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -42,40 +42,36 @@ export function Contact() {
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 
-  const form = useForm<ContactFormValues>({
+  const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    },
   });
 
   useEffect(() => {
+    if (!state) return;
     if (state.success) {
       toast({
         title: "Message Sent!",
         description: state.message,
         action: <CheckCircle className="text-green-500" />,
       });
-      form.reset();
-    } else if (state.message && state.errors) {
+      reset();
+      formRef.current?.reset();
+    } else if (state.message) {
       toast({
         variant: "destructive",
         title: "Uh oh! Something went wrong.",
         description: state.message,
       });
-      // Set form errors from server action
-      Object.keys(state.errors).forEach((key) => {
-        const field = key as keyof ContactFormValues;
-        const message = state.errors?.[field]?.[0]
-        if (message) {
-          form.setError(field, { type: "server", message });
-        }
-      });
     }
-  }, [state, toast, form]);
+  }, [state, toast, reset]);
+  
+  const onFormSubmit = (data: ContactFormValues) => {
+    const formData = new FormData();
+    Object.keys(data).forEach(key => {
+      formData.append(key, data[key as keyof ContactFormValues]);
+    });
+    dispatch(formData);
+  };
 
   return (
     <section id="contact" className="bg-secondary">
@@ -91,65 +87,31 @@ export function Contact() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Form {...form}>
-                <form ref={formRef} action={dispatch} className="space-y-6">
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <FormField
-                      control={form.control}
-                      name="name"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Name</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Your Name" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Email</FormLabel>
-                          <FormControl>
-                            <Input type="email" placeholder="your@email.com" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+              <form ref={formRef} onSubmit={handleSubmit(onFormSubmit)} className="space-y-6">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="name">Name</Label>
+                    <Input id="name" {...register("name")} placeholder="Your Name" />
+                    {errors.name && <p className="text-sm font-medium text-destructive">{errors.name.message}</p>}
                   </div>
-                  <FormField
-                    control={form.control}
-                    name="subject"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Subject</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Project Idea" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="message"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Message</FormLabel>
-                        <FormControl>
-                          <Textarea placeholder="Tell us about your project..." rows={5} {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <SubmitButton pending={form.formState.isSubmitting} />
-                </form>
-              </Form>
+                  <div className="space-y-2">
+                    <Label htmlFor="email">Email</Label>
+                    <Input id="email" type="email" {...register("email")} placeholder="your@email.com" />
+                    {errors.email && <p className="text-sm font-medium text-destructive">{errors.email.message}</p>}
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="subject">Subject</Label>
+                  <Input id="subject" {...register("subject")} placeholder="Project Idea" />
+                  {errors.subject && <p className="text-sm font-medium text-destructive">{errors.subject.message}</p>}
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="message">Message</Label>
+                  <Textarea id="message" {...register("message")} placeholder="Tell us about your project..." rows={5} />
+                  {errors.message && <p className="text-sm font-medium text-destructive">{errors.message.message}</p>}
+                </div>
+                <SubmitButton pending={isSubmitting} />
+              </form>
             </CardContent>
           </Card>
         </AnimatedOnScroll>
