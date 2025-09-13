@@ -2,7 +2,7 @@
 
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Button } from "@/components/ui/button";
-import { ArrowDown, PlayCircle } from "lucide-react";
+import { ArrowDown, PlayCircle, Rocket } from "lucide-react";
 import Link from "next/link";
 
 const heroVideoData = PlaceHolderImages.find(img => img.id === 'hero-video');
@@ -42,9 +42,12 @@ export function Hero() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-            <Link href="#contact" onClick={(e) => handleScrollTo(e, '#contact')}>Get Started</Link>
+            <Link href="#contact" onClick={(e) => handleScrollTo(e, '#contact')}>
+              <Rocket className="mr-2 h-5 w-5" />
+              Get Started
+            </Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
+          <Button asChild size="lg" variant="outline" className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
             <Link href="#portfolio" onClick={(e) => handleScrollTo(e, '#portfolio')}>
               <PlayCircle className="mr-2 h-5 w-5" />
               Our Work
