@@ -44,7 +44,7 @@ export function Hero() {
           <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
             <Link href="#contact" onClick={(e) => handleScrollTo(e, '#contact')}>Get Started</Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="border-primary-foreground/50 text-primary-foreground hover:bg-primary-foreground/10">
+          <Button asChild size="lg" variant="outline" className="border-primary-foreground/50 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground">
             <Link href="#portfolio" onClick={(e) => handleScrollTo(e, '#portfolio')}>
               <PlayCircle className="mr-2 h-5 w-5" />
               Our Work
